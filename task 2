@@ -1,0 +1,35 @@
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+class CoffeeDrink {
+private:
+    string name;
+    int volume;       
+    int caffeine;
+
+public:
+    CoffeeDrink() {
+        name = "Unknown";
+        volume = 0;
+        caffeine = 0;
+        objectCount++;
+    }
+
+    CoffeeDrink(string n, int v, int c) {
+        name = n;
+        volume = v;
+        caffeine = c;
+        objectCount++;
+    }
+
+    CoffeeDrink(const CoffeeDrink& other) {
+        name = other.name;
+        volume = other.volume;
+        caffeine = other.caffeine;
+        objectCount++;
+    }
+
+    ~CoffeeDrink() {
+    }
