@@ -33,3 +33,16 @@ public:
 
     ~CoffeeDrink() {
     }
+
+    static int getObjectCount() {
+        return objectCount;
+    }
+
+    friend bool hasMoreCaffeine(const CoffeeDrink& d1, const CoffeeDrink& d2);
+    friend ostream& operator<<(ostream& out, const CoffeeDrink& drink) {
+        out << "Напій: " << drink.name
+            << ", Об'єм: " << drink.volume << " мл"
+            << ", Кофеїн: " << drink.caffeine << " мг";
+        return out;
+    }
+};
