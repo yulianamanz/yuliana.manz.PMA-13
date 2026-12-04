@@ -59,3 +59,14 @@ int main() {
 			<< ", Priсe: " << orders[i].price << " grn"
 			<< ", Article: " << getArticle(orders[i]) << endl;
 }
+
+	double totalSum = 0;
+	int largeCount = 0;
+	calculateStats(orders, n, totalSum, largeCount);
+	cout << "\nTotal sum: " << totalSum << " grn" << endl;
+	cout << "Large: " << largeCount << endl;
+
+	delete[] orders;
+
+	return 0;
+}
