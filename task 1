@@ -12,6 +12,39 @@ struct OrderItem {
 	double priсe;
 };
 
+string getArticle(const OrderItem& item) {
+	string sub = item.name.substr(0, 3);
+	string sizeStr;
+	if (item.size == CupSize::Small) sizeStr = "S";
+	else if (item.size == CupSize::Medium) sizeStr = "M";
+	else sizeStr = "L";
+
+	return sub + "-" + sizeStr;
+}
+
+OrderItem* findMostExpensive(OrderItem* arr, int n, CupSize targetSize) {
+	OrderItem* best = nullptr;
+	for (int i = 0; i < n; i++) {
+		if (arr[i].size == targetSize) {
+			if (best == nullptr || arr[i].price > best->price) {
+				best = &arr[i];
+			}
+		}
+	}
+	return best;
+}
+
+void calculateStats(OrderItem* arr, int n, double& totalSum, int& largeCount) {
+	totalSum = 0;
+	largeCount = 0;
+	for (int i = 0; i < n; i++) {
+		totalSum += arr[i].price;
+		if (arr[i].size == CupSize::Large) {
+			largeCount++;
+		}
+	}
+}
+
 int main() {
 	int n = 3;
 	OrderItem* orders = new OrderItem[n];
